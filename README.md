@@ -49,7 +49,7 @@ no-cache headers so sign-in changes and app updates reach phones straight away. 
 ### Moving from the old GitHub Pages address
 
 Phone storage belongs to one web address, so the old copy at `farazrazi.github.io/laundry-orders` now shows a
-"The app has moved" screen. **Move my orders** packs the orders, settings, sign-in and device id into the link's
+"App moved" screen. **Move my orders** packs the orders, settings, sign-in and device id into the link's
 `#fragment` (never sent to any server, gzip-compressed: ~35 KB for 3,000 orders) and opens laundry.sync-ho.com,
 which unpacks them, keeps any data it already had in `dhulai.v1.before-move`, and signs in. Then add the new app to
 the home screen (the download icon in the top bar, or browser menu → Add to Home screen) and remove the old icon.
