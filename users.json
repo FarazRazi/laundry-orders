@@ -7,6 +7,14 @@
       "iter": 600000,
       "hash": "ebc31c4398417edd7944215a1d2224fd44d98b81e2cfe4da1dc30aa1cf5d057c",
       "changed": "2026-11-14"
+    },
+    {
+      "u": "gymkhana",
+      "shop": "Gymkhana",
+      "salt": "662dd48d6773073a36583a7891c0bd4c",
+      "iter": 600000,
+      "hash": "9b06cf246588e027c16af1800a8279452c321b1a1582db860abb6498e50b29f5",
+      "changed": "2026-12-07"
     }
   ]
 }
