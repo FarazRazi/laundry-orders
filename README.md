@@ -38,3 +38,19 @@ The app reports what the shop does (sign-ins, orders created / ready / handed ov
 something, WhatsApp taps, backups, app errors, and a daily count summary) to the developer's PostHog project
 (US region). Events queue on the phone while offline and are sent when it reconnects. **No customer data is sent**:
 no names, phone numbers, search text, notes, amounts or receipt numbers. Events are grouped by the shop's username.
+
+
+## Hosting (Coolify, laundry.sync-ho.com)
+
+Live at **https://laundry.sync-ho.com**, deployed by Coolify (sync-ho) from `syncho-org/laundry-orders` (`main`).
+`Dockerfile` + `nginx.conf` serve the folder as a static site; `users.json`, `index.html` and `sw.js` are sent with
+no-cache headers so sign-in changes and app updates reach phones straight away. Pushing to `main` redeploys.
+
+### Moving from the old GitHub Pages address
+
+Phone storage belongs to one web address, so the old copy at `farazrazi.github.io/laundry-orders` now shows a
+"The app has moved" screen. **Move my orders** packs the orders, settings, sign-in and device id into the link's
+`#fragment` (never sent to any server, gzip-compressed: ~35 KB for 3,000 orders) and opens laundry.sync-ho.com,
+which unpacks them, keeps any data it already had in `dhulai.v1.before-move`, and signs in. Then add the new app to
+the home screen (the download icon in the top bar, or browser menu → Add to Home screen) and remove the old icon.
+Fallback: Settings → Backup on the old app, Settings → Restore on the new one.

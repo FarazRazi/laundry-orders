@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<meta name="theme-color" content="#4f6bed" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#204f4a" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1413" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Order book for a laundry and ironing shop.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -14,10 +14,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Laundry">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<title>Laundry Orders</title>
+<title>Laundry Orders · Sync-ho</title>
 <style>
-:root{--bg:#f5f6f8;--card:#fff;--line:#eceef2;--ink:#1c1f26;--mut:#8b919e;--acc:#4f6bed;--accbg:#eef1fd;--ok:#2f9e66;--okbg:#e8f6ee;--warn:#c9821b;--bad:#d65252;--badbg:#fcecec;--shadow:0 1px 2px rgba(20,25,40,.04),0 4px 14px rgba(20,25,40,.05)}
-@media (prefers-color-scheme:dark){:root{--bg:#111318;--card:#1a1d24;--line:#262a33;--ink:#eceef3;--mut:#8b919e;--acc:#8ea2ff;--accbg:#252b45;--ok:#6fd39b;--okbg:#1e3329;--warn:#f0b765;--bad:#f08282;--badbg:#3a2224;--shadow:none}}
+:root{--bg:#f5f6f4;--card:#fff;--line:#eaece9;--ink:#17201f;--mut:#859090;--acc:#204f4a;--accbg:#e7f0ee;--amb:#9a5a00;--ambbg:#fff2dc;--brand:#ffb343;--ok:#2f9e66;--okbg:#e8f6ee;--warn:#c9821b;--bad:#d65252;--badbg:#fcecec;--shadow:0 1px 2px rgba(20,40,38,.04),0 4px 14px rgba(20,40,38,.05)}
+@media (prefers-color-scheme:dark){.fab,.go{color:#0f1413!important}:root{--bg:#0f1413;--card:#18201f;--line:#25302e;--ink:#e9efed;--mut:#8a9795;--acc:#7fcabd;--accbg:#1c302d;--amb:#ffc978;--ambbg:#3a2e17;--brand:#ffb343;--ok:#6fd39b;--okbg:#1e3329;--warn:#f0b765;--bad:#f08282;--badbg:#3a2224;--shadow:none}}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;overflow-x:clip}   /* safety net; real fixes below */
 input,select,textarea,button{max-width:100%;min-width:0}
@@ -58,10 +58,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .sub{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .st{text-align:right;white-space:nowrap}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px}
-.p-received{background:var(--accbg);color:var(--acc)}.p-ready{background:var(--okbg);color:var(--ok)}.p-delivered{background:var(--line);color:var(--mut)}.p-late{background:var(--badbg);color:var(--bad)}
+.p-received{background:var(--ambbg);color:var(--amb)}.p-ready{background:var(--okbg);color:var(--ok)}.p-delivered{background:var(--line);color:var(--mut)}.p-late{background:var(--badbg);color:var(--bad)}
 .st small{display:block;font-size:13px;margin-top:3px}
 .empty{padding:50px 0;text-align:center;color:var(--mut)}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--acc);color:#fff;border:0;border-radius:30px;padding:15px 30px;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(79,107,237,.35)}
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--acc);color:#fff;border:0;border-radius:30px;padding:15px 30px;font-weight:600;font-size:16px;cursor:pointer;box-shadow:0 8px 24px rgba(32,79,74,.35)}
 @media (prefers-color-scheme:dark){.fab{color:#111318}}
 dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(500px,calc(100% - 20px));max-height:calc(100% - 30px)}
 dialog::backdrop{background:rgba(15,18,25,.45);backdrop-filter:blur(4px)}
@@ -126,6 +126,19 @@ body.locked #login{display:flex}
 #login .err{color:var(--bad);font-size:14px;min-height:20px;margin:4px 0 0}
 .logo{width:48px;height:48px;border-radius:14px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;margin-bottom:16px}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+/* Sync-ho branding */
+.sh{width:1em;height:auto;display:block}
+.logo .sh{width:26px}
+.by{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--mut);font-size:12.5px;text-decoration:none;padding:22px 0 4px}
+.by .sh{width:13px;color:var(--acc)}.by b{color:var(--ink);font-weight:600}
+#login .by{padding:18px 0 0}
+#moved{display:none;min-height:100svh;align-items:center;justify-content:center;padding:24px 16px}
+body.moved #moved{display:flex}body.moved .wrap,body.moved .fab,body.moved #login{display:none!important}
+#moved .frame{width:100%;max-width:380px;padding:28px 22px}
+#moved h2{margin:0 0 6px;font-size:22px;font-weight:650}
+#moved p{margin:0 0 6px;color:var(--mut);line-height:1.45}
+#moved .link{display:block;text-align:center;margin-top:14px;color:var(--acc);font-size:14px}
+#inst{display:none}#inst.on{display:inline-block}
 #slip{display:none}
 @media print{body{background:#fff}body>*:not(#slip){display:none!important}#slip{display:block;color:#000;font:13px monospace;width:72mm}}
 @media (max-width:480px){.panel{padding:18px 14px}.kv{grid-template-columns:76px minmax(0,1fr)}.kv>*{min-width:0;overflow-wrap:anywhere}.meta .clock{display:none}.stats{gap:8px}.stat{padding:12px 10px 10px}.stat b{font-size:24px}.row{grid-template-columns:52px 1fr auto;padding:13px 14px}}
@@ -134,24 +147,36 @@ body.locked #login{display:flex}
 <body class="locked">
 <div id="login">
   <form class="frame" id="lf" autocomplete="on">
-    <div class="logo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+    <div class="logo"><svg class="sh" viewBox="0 0 245.88 261.53" aria-hidden="true"><g transform="translate(-164.85 -288.61)" fill="currentColor"><path d="M328.9,455.55l-47.47-9.1S251,493.92,297.25,535.07c0,0,40.75,35.21,89.41-2,0,0,35-26.12,20.6-71-6.87-21.4-22.89-38.6-43.33-48-13.87-6.35-33.29-12.47-58.63-14.28-8.21-.59-16.37-1.67-24.47-3.07-16.91-2.91-42.43-7.6-49.65-10.43,0,0-31.15-10.94-22.78-37.06A28.07,28.07,0,0,1,219.73,334a23.33,23.33,0,0,1,19.12-2.91,28.07,28.07,0,0,1,19,16.17c3.4,8.3,3.65,20.74-12,35.1l47.08,8.31s27-45.28-7.48-80.37a72.56,72.56,0,0,0-33.59-19.12c-16.25-4.24-39.79-5-60.56,11.93-17.83,14.55-27.93,36.79-26.23,59.74a67,67,0,0,0,6.07,23.45A67.82,67.82,0,0,0,206.73,420a219.72,219.72,0,0,0,38.71,11.69c2.85.61,5.76.94,8.62,1.5L294,441c8.13,1.58,16.4,2.3,24.54,3.83,12,2.27,41.56,6.29,48,23.78a16.16,16.16,0,0,1,.61,2c1.25,5.41,3.22,26.78-15.19,34.95-15.71,7-35.49-3.33-37.63-21.11,0-.4-.09-.81-.12-1.22C314.26,483.24,311.1,466.63,328.9,455.55Z"/><path d="M216.54,432.9l32,6.72S232,461.78,234.34,489.47C234.34,489.47,208.63,476,216.54,432.9Z"/><path d="M359.59,403.31l-32-6.73s16.62-22.15,14.25-49.84C341.79,346.74,367.5,360.19,359.59,403.31Z"/></g></svg></div>
     <h2>Sign in</h2>
     <p class="lbl" id="lmsg" style="margin:0 0 18px">Laundry orders</p>
     <label class="f"><span class="lbl">Username</span><input name="u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
     <label class="f"><span class="lbl">Password</span><input name="p" type="password" autocomplete="current-password" required></label>
     <p class="err" id="lerr" role="alert"></p>
     <button class="go" id="lbtn">Sign in</button>
+    <a class="by" href="https://sync-ho.com" target="_blank" rel="noopener"><svg class="sh" viewBox="0 0 245.88 261.53" aria-hidden="true"><g transform="translate(-164.85 -288.61)" fill="currentColor"><path d="M328.9,455.55l-47.47-9.1S251,493.92,297.25,535.07c0,0,40.75,35.21,89.41-2,0,0,35-26.12,20.6-71-6.87-21.4-22.89-38.6-43.33-48-13.87-6.35-33.29-12.47-58.63-14.28-8.21-.59-16.37-1.67-24.47-3.07-16.91-2.91-42.43-7.6-49.65-10.43,0,0-31.15-10.94-22.78-37.06A28.07,28.07,0,0,1,219.73,334a23.33,23.33,0,0,1,19.12-2.91,28.07,28.07,0,0,1,19,16.17c3.4,8.3,3.65,20.74-12,35.1l47.08,8.31s27-45.28-7.48-80.37a72.56,72.56,0,0,0-33.59-19.12c-16.25-4.24-39.79-5-60.56,11.93-17.83,14.55-27.93,36.79-26.23,59.74a67,67,0,0,0,6.07,23.45A67.82,67.82,0,0,0,206.73,420a219.72,219.72,0,0,0,38.71,11.69c2.85.61,5.76.94,8.62,1.5L294,441c8.13,1.58,16.4,2.3,24.54,3.83,12,2.27,41.56,6.29,48,23.78a16.16,16.16,0,0,1,.61,2c1.25,5.41,3.22,26.78-15.19,34.95-15.71,7-35.49-3.33-37.63-21.11,0-.4-.09-.81-.12-1.22C314.26,483.24,311.1,466.63,328.9,455.55Z"/><path d="M216.54,432.9l32,6.72S232,461.78,234.34,489.47C234.34,489.47,208.63,476,216.54,432.9Z"/><path d="M359.59,403.31l-32-6.73s16.62-22.15,14.25-49.84C341.79,346.74,367.5,360.19,359.59,403.31Z"/></g></svg><span>Laundry Orders by <b>Sync-ho</b></span></a>
   </form>
+</div>
+<div id="moved">
+  <div class="frame">
+    <div class="logo"><svg class="sh" viewBox="0 0 245.88 261.53" aria-hidden="true"><g transform="translate(-164.85 -288.61)" fill="currentColor"><path d="M328.9,455.55l-47.47-9.1S251,493.92,297.25,535.07c0,0,40.75,35.21,89.41-2,0,0,35-26.12,20.6-71-6.87-21.4-22.89-38.6-43.33-48-13.87-6.35-33.29-12.47-58.63-14.28-8.21-.59-16.37-1.67-24.47-3.07-16.91-2.91-42.43-7.6-49.65-10.43,0,0-31.15-10.94-22.78-37.06A28.07,28.07,0,0,1,219.73,334a23.33,23.33,0,0,1,19.12-2.91,28.07,28.07,0,0,1,19,16.17c3.4,8.3,3.65,20.74-12,35.1l47.08,8.31s27-45.28-7.48-80.37a72.56,72.56,0,0,0-33.59-19.12c-16.25-4.24-39.79-5-60.56,11.93-17.83,14.55-27.93,36.79-26.23,59.74a67,67,0,0,0,6.07,23.45A67.82,67.82,0,0,0,206.73,420a219.72,219.72,0,0,0,38.71,11.69c2.85.61,5.76.94,8.62,1.5L294,441c8.13,1.58,16.4,2.3,24.54,3.83,12,2.27,41.56,6.29,48,23.78a16.16,16.16,0,0,1,.61,2c1.25,5.41,3.22,26.78-15.19,34.95-15.71,7-35.49-3.33-37.63-21.11,0-.4-.09-.81-.12-1.22C314.26,483.24,311.1,466.63,328.9,455.55Z"/><path d="M216.54,432.9l32,6.72S232,461.78,234.34,489.47C234.34,489.47,208.63,476,216.54,432.9Z"/><path d="M359.59,403.31l-32-6.73s16.62-22.15,14.25-49.84C341.79,346.74,367.5,360.19,359.59,403.31Z"/></g></svg></div>
+    <h2>The app has moved</h2>
+    <p>Laundry Orders now lives at <b>laundry.sync-ho.com</b>.</p>
+    <p>Tap the button to take all your orders, prices and settings with you. Then add the new app to your home screen and remove this old one.</p>
+    <button class="go" id="moveBtn">Move my orders</button>
+    <a class="link" id="moveOpen" href="https://laundry.sync-ho.com/">Open the new app without moving orders</a>
+  </div>
 </div>
 <div class="wrap">
   <div class="bar">
     <h1 id="shop"></h1>
-    <div class="meta"><span class="clock" id="clock"></span><span>Today <b>Rs <span id="cash">0</span></b></span><button class="gear" id="setBtn" aria-label="Settings">⚙</button></div>
+    <div class="meta"><span class="clock" id="clock"></span><span>Today <b>Rs <span id="cash">0</span></b></span><button class="gear" id="inst" aria-label="Install app" title="Install app"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></button><button class="gear" id="setBtn" aria-label="Settings">⚙</button></div>
   </div>
   <label class="search frame"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Receipt, name or phone"><button id="qx" aria-label="Clear">×</button></label>
   <div class="stats" id="stats"></div>
   <div class="info lbl"><span id="info"></span><a id="allBtn">Show all</a></div>
   <div id="list"></div>
+  <a class="by" href="https://sync-ho.com" target="_blank" rel="noopener"><svg class="sh" viewBox="0 0 245.88 261.53" aria-hidden="true"><g transform="translate(-164.85 -288.61)" fill="currentColor"><path d="M328.9,455.55l-47.47-9.1S251,493.92,297.25,535.07c0,0,40.75,35.21,89.41-2,0,0,35-26.12,20.6-71-6.87-21.4-22.89-38.6-43.33-48-13.87-6.35-33.29-12.47-58.63-14.28-8.21-.59-16.37-1.67-24.47-3.07-16.91-2.91-42.43-7.6-49.65-10.43,0,0-31.15-10.94-22.78-37.06A28.07,28.07,0,0,1,219.73,334a23.33,23.33,0,0,1,19.12-2.91,28.07,28.07,0,0,1,19,16.17c3.4,8.3,3.65,20.74-12,35.1l47.08,8.31s27-45.28-7.48-80.37a72.56,72.56,0,0,0-33.59-19.12c-16.25-4.24-39.79-5-60.56,11.93-17.83,14.55-27.93,36.79-26.23,59.74a67,67,0,0,0,6.07,23.45A67.82,67.82,0,0,0,206.73,420a219.72,219.72,0,0,0,38.71,11.69c2.85.61,5.76.94,8.62,1.5L294,441c8.13,1.58,16.4,2.3,24.54,3.83,12,2.27,41.56,6.29,48,23.78a16.16,16.16,0,0,1,.61,2c1.25,5.41,3.22,26.78-15.19,34.95-15.71,7-35.49-3.33-37.63-21.11,0-.4-.09-.81-.12-1.22C314.26,483.24,311.1,466.63,328.9,455.55Z"/><path d="M216.54,432.9l32,6.72S232,461.78,234.34,489.47C234.34,489.47,208.63,476,216.54,432.9Z"/><path d="M359.59,403.31l-32-6.73s16.62-22.15,14.25-49.84C341.79,346.74,367.5,360.19,359.59,403.31Z"/></g></svg><span>Laundry Orders by <b>Sync-ho</b></span></a>
 </div>
 <button class="fab" id="newBtn">+ New order</button>
 <dialog id="dlg"></dialog>
@@ -159,6 +184,55 @@ body.locked #login{display:flex}
 <div id="slip"></div>
 
 <script>
+/* ---------- moving between addresses ----------
+   Browser storage belongs to one web address, so a new address starts empty. The old address
+   (GitHub Pages) packs the orders, settings and sign-in into the link's #fragment, which is never
+   sent to any server, and the new address unpacks them on arrival. */
+const NEW_HOME='https://laundry.sync-ho.com/';
+const OLD_HOME=location.hostname==='farazrazi.github.io';
+const MOVE_KEYS=['dhulai.v1','dhulai.session','dhulai.device','dhulai.summaryDay'];
+const MOVING=location.hash.startsWith('#move=');
+const b64u={dec:s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))};
+async function gz(bytes,dir){const st=new Blob([bytes]).stream().pipeThrough(dir?new CompressionStream('gzip'):new DecompressionStream('gzip'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function packMove(){
+  const data={v:1,from:location.host,at:Date.now(),keys:{}};
+  MOVE_KEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!==null)data.keys[k]=v});
+  let bytes=new TextEncoder().encode(JSON.stringify(data)),tag='j';
+  if(window.CompressionStream){bytes=await gz(bytes,true);tag='z';}
+  // chunked to avoid call-stack limits on big data
+  let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));
+  return tag+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+async function unpackMove(s){
+  let bytes=b64u.dec(s.slice(1));if(s[0]==='z')bytes=await gz(bytes,false);
+  const d=JSON.parse(new TextDecoder().decode(bytes));if(d.v!==1||!d.keys)throw new Error('bad move data');return d;
+}
+if(MOVING)(async()=>{
+  const payload=location.hash.slice(6);history.replaceState(null,'',location.pathname);
+  try{
+    const d=await unpackMove(payload),inc=JSON.parse(d.keys['dhulai.v1']||'{"orders":[]}');
+    const cur=(()=>{try{return JSON.parse(localStorage.getItem('dhulai.v1'))}catch(e){return null}})();
+    const curReal=(cur?.orders||[]).filter(o=>!o.demo).length,incReal=(inc.orders||[]).filter(o=>!o.demo).length;
+    if(curReal&&!confirm(`This device already has ${curReal} orders here.\nReplace them with the ${incReal} orders from the old app?`)){location.replace(location.pathname);return;}
+    if(cur)localStorage.setItem('dhulai.v1.before-move',JSON.stringify(cur));
+    for(const[k,v]of Object.entries(d.keys))localStorage.setItem(k,v);
+    localStorage.setItem('dhulai.movedIn',JSON.stringify({from:d.from,at:Date.now(),orders:incReal}));
+  }catch(e){alert('Could not move the orders. On the old app, use Settings → Backup, then Restore it here.');}
+  location.replace(location.pathname);
+})();
+if(OLD_HOME){
+  document.body.classList.add('moved');
+  document.getElementById('moveBtn').onclick=async e=>{
+    const b=e.target;b.disabled=true;b.textContent='Packing…';
+    try{
+      const p=await packMove();
+      if(p.length>1.8e6)throw new Error('too big');
+      try{localStorage.setItem('dhulai.movedOut',String(Date.now()))}catch(_){}
+      location.href=NEW_HOME+'#move='+p;
+    }catch(err){b.disabled=false;b.textContent='Move my orders';
+      alert(err.message==='too big'?'Too many orders to move in one tap. Use Backup in the old app, then Restore in the new one.':'Could not pack the orders: '+err.message);}
+  };
+}
 const KEY='dhulai.v1';
 // Services the shop offers. key → [full label, short label for the price table, tag shown after the item name]
 const SERVICES={wash:['Wash & iron','Wash+Iron',''],washonly:['Wash only','Wash','wash only'],iron:['Iron only','Iron','iron']};
@@ -194,7 +268,7 @@ const totalOf=o=>o.items.reduce((s,i)=>s+i.qty*i.rate,0);
 const itemName=i=>i.type+(SERVICES[i.svc]?.[2]?` (${SERVICES[i.svc][2]})`:'');
 const itemsText=o=>o.items.map(i=>`${i.qty} ${itemName(i)}`).join(', ');
 const isLate=o=>(o.status==='received'&&o.due<today())||(o.status!=='delivered'&&daysBetween(o.received,today())>30);
-function toast(m){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2000)}
+function toast(m,ms=2000){const t=$('#toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,ms)}
 
 /* ---------- storage ---------- */
 let db;
@@ -395,7 +469,7 @@ function waBtn(o,text,label,act){
   return url?`<a class="t" href="${esc(url)}" target="_blank" rel="noopener"${act?` data-act="${act}"`:''}>${label}</a>`
             :`<button class="t" data-act="badPhone">${label}</button>`;
 }
-function printSlip(o){$('#slip').innerHTML=`<pre style="white-space:pre-wrap;font:inherit">${esc(receiptText(o).replace(/\*/g,''))}</pre>`;window.print()}
+function printSlip(o){$('#slip').innerHTML=`<pre style="white-space:pre-wrap;font:inherit">${esc(receiptText(o).replace(/\*/g,''))}\n\n— sync-ho.com</pre>`;window.print()}
 
 /* ---------- order form ---------- */
 function orderForm(o){
@@ -518,6 +592,7 @@ function settings(){
       <input type="file" id="imp" accept=".json,application/json" hidden>
     </div>
     <p class="sub" style="white-space:normal;margin:12px 0 0">Data lives on this device only. Back up daily.</p>
+    <a class="by" style="padding:14px 0 0" href="https://sync-ho.com" target="_blank" rel="noopener"><svg class="sh" viewBox="0 0 245.88 261.53" aria-hidden="true"><g transform="translate(-164.85 -288.61)" fill="currentColor"><path d="M328.9,455.55l-47.47-9.1S251,493.92,297.25,535.07c0,0,40.75,35.21,89.41-2,0,0,35-26.12,20.6-71-6.87-21.4-22.89-38.6-43.33-48-13.87-6.35-33.29-12.47-58.63-14.28-8.21-.59-16.37-1.67-24.47-3.07-16.91-2.91-42.43-7.6-49.65-10.43,0,0-31.15-10.94-22.78-37.06A28.07,28.07,0,0,1,219.73,334a23.33,23.33,0,0,1,19.12-2.91,28.07,28.07,0,0,1,19,16.17c3.4,8.3,3.65,20.74-12,35.1l47.08,8.31s27-45.28-7.48-80.37a72.56,72.56,0,0,0-33.59-19.12c-16.25-4.24-39.79-5-60.56,11.93-17.83,14.55-27.93,36.79-26.23,59.74a67,67,0,0,0,6.07,23.45A67.82,67.82,0,0,0,206.73,420a219.72,219.72,0,0,0,38.71,11.69c2.85.61,5.76.94,8.62,1.5L294,441c8.13,1.58,16.4,2.3,24.54,3.83,12,2.27,41.56,6.29,48,23.78a16.16,16.16,0,0,1,.61,2c1.25,5.41,3.22,26.78-15.19,34.95-15.71,7-35.49-3.33-37.63-21.11,0-.4-.09-.81-.12-1.22C314.26,483.24,311.1,466.63,328.9,455.55Z"/><path d="M216.54,432.9l32,6.72S232,461.78,234.34,489.47C234.34,489.47,208.63,476,216.54,432.9Z"/><path d="M359.59,403.31l-32-6.73s16.62-22.15,14.25-49.84C341.79,346.74,367.5,360.19,359.59,403.31Z"/></g></svg><span>Made by <b>Sync-ho</b> · sync-ho.com</span></a>
     <button class="go">Save</button></form>`));
   const f=$('#sf'),pt=$('#ptab');
   let list=s.priceList.map(p=>({...p}));
@@ -652,7 +727,7 @@ setInterval(()=>{if(!document.hidden&&getSession()&&Date.now()-lastCheck>RECHECK
    Never sent: customer names, phone numbers, search text, notes, amounts, receipt numbers.
    Events queue on the phone and are sent when online, so nothing is lost while offline. */
 const PH_KEY='phc_niRtKQRr76kjFXDt8FcNRsji3G7Trcxu6Antym8QZsrF',PH_HOST='https://us.i.posthog.com';
-const APP_VERSION='2026-11-15',QKEY='dhulai.events',MAX_Q=1000;
+const APP_VERSION='2026-12-07',QKEY='dhulai.events',MAX_Q=1000;
 const DEVICE=(()=>{try{let d=localStorage.getItem('dhulai.device');if(!d){d=crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);localStorage.setItem('dhulai.device',d)}return d}catch(e){return'unknown'}})();
 const SESSION_ID=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -700,11 +775,21 @@ function dailySummary(){
       storage_kb:Math.round((localStorage.getItem(KEY)||'').length/1024)});
   }catch(e){}
 }
+if(OLD_HOME){track('old_address_opened',{moved_before:!!localStorage.getItem('dhulai.movedOut')});setTimeout(flush,500);
+  $('#moveBtn').addEventListener('click',()=>{track('move_started',{orders:db.orders.filter(o=>!o.demo).length});flush();});}
+else if(!MOVING){
 track('app_opened',{signed_in:!!getSession(),shortcut:new URLSearchParams(location.search).has('new')});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&getSession()){track('app_resumed');dailySummary();}});
 setTimeout(()=>{dailySummary();flush()},2000);
-
+try{const m=JSON.parse(localStorage.getItem('dhulai.movedIn'));if(m&&!m.seen){m.seen=1;localStorage.setItem('dhulai.movedIn',JSON.stringify(m));
+  track('move_completed',{orders:m.orders});setTimeout(()=>toast(`Moved ${m.orders} orders. Add this app to your home screen.`,6000),900);}}catch(e){}
 checkAccess();
+}
+// "Install app" button when the browser offers it (Chrome / Android)
+let installEvt=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;$('#inst').classList.add('on')});
+$('#inst').onclick=async()=>{if(!installEvt)return;installEvt.prompt();const r=await installEvt.userChoice;track('install_prompt',{outcome:r.outcome});installEvt=null;$('#inst').classList.remove('on')};
+addEventListener('appinstalled',()=>{track('app_installed');$('#inst').classList.remove('on')});
 // installable app + works offline
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))
   addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

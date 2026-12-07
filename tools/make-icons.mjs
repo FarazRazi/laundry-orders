@@ -3,7 +3,7 @@
 import { deflateSync, crc32 } from 'node:zlib';
 import { writeFileSync } from 'node:fs';
 
-const BLUE = [79, 107, 237], WHITE = [255, 255, 255];
+const BLUE = [32, 79, 74], WHITE = [255, 255, 255]; // Sync-ho teal #204f4a
 const segDist = (px, py, ax, ay, bx, by) => {
   const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)));
   return Math.hypot(px - ax - t * dx, py - ay - t * dy);

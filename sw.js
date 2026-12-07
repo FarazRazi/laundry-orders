@@ -1,6 +1,6 @@
 // Service worker: lets the app open with no internet and installs it as an app.
 // Bump VERSION when icons or the manifest change; the page itself always refreshes when online.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'laundry-' + VERSION;
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png',
   './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png'];
